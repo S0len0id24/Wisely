@@ -1,0 +1,15 @@
+# Installed npm packages
+node_modules/
+
+# Private database settings
+.env
+
+# Mac system files
+.DS_Store
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# Local editor extension files
+.qodo/

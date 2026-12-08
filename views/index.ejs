@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("partials/head") %>
+
+<body>
+
+    <%- include("partials/nav") %>
+
+    <!-- Welcome message -->
+    <h1>Welcome to SpendWise</h1>
+    <p>Manage your income, expenses and budgets.</p>
+
+    <!-- Financial summary -->
+    <h2>Financial Overview</h2>
+
+    <p>Total Income: €<%= income %></p>
+    <p>Total Expenses: €<%= expenses %></p>
+    <p>Current Balance: €<%= balance %></p>
+
+    <%- include("partials/footer") %>
+
+</body>
+</html>
