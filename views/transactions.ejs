@@ -9,6 +9,9 @@
 
     <h1>Transaction History</h1>
 
+    <!-- Link to add a new transaction -->
+    <a href="/transactions/create" class="add-btn">+ Add Transaction</a>
+    
     <!-- Display the number of transactions -->
     <p>Total Transactions: <%= transactions.length %></p>
 
@@ -22,6 +25,7 @@
                     <th>Type</th>
                     <th>Category</th>
                     <th>Amount</th>
+                    <th>Action</th>
                 </tr>
             </thead>
 
@@ -35,8 +39,13 @@
                         <td><%= transaction.type %></td>
                         <td><%= transaction.category %></td>
                         <td>€<%= transaction.amount %></td>
+                        <!-- Open the selected transaction -->
+                        <td>
+                            <a href="/transactions/<%= transaction._id %>" class="edit-btn">
+                                View / Edit
+                            </a>
+                        </td>
                     </tr>
-
                 <% }); %>
 
             </tbody>

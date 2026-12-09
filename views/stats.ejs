@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("partials/head") %>
+
+<body>
+
+    <%- include("partials/nav") %>
+
+    <main class="stats">
+
+        <h1>Financial Statistics</h1>
+        <p>View and understand your financial activity.</p>
+
+        <!-- Display monthly expenses -->
+        <div class="chart-box">
+            <canvas id="expensesChart"
+                    role="img"
+                    aria-label="Monthly income and expenses comparison chart">
+            </canvas>
+        </div>
+    </main>
+
+    <%- include("partials/footer") %>
+
+    <script src="/vendor/chart.js/chart.umd.min.js"></script>
+    <script src="/js/stats.js"></script>
+
+</body>
+</html>

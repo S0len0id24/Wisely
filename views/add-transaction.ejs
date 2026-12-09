@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("partials/head") %>
+
+<body>
+
+    <%- include("partials/nav") %>
+
+    <h1>Add New Transaction</h1>
+
+    <!-- Form to add a new transaction -->
+    <form action="/transactions" method="POST">
+
+        <label for="title">Transaction Title:</label><br>
+        <input type="text" id="title" name="title" required>
+        <br><br>
+
+        <label for="type">Transaction Type:</label><br>
+        <select id="type" name="type" required>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+        </select>
+        <br><br>
+
+        <label for="category">Category:</label><br>
+        <input type="text" id="category" name="category" required>
+        <br><br>
+
+        <label for="amount">Amount (€):</label><br>
+        <input type="number" id="amount" name="amount"
+               min="0.01" step="0.01" required>
+        <br><br>
+
+        <label for="date">Date:</label><br>
+        <input type="date" id="date" name="date" required>
+        <br><br>
+
+        <label for="paymentMethod">Payment Method:</label><br>
+        <select id="paymentMethod" name="paymentMethod" required>
+            <option value="Cash">Cash</option>
+            <option value="Debit Card">Debit Card</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+        <br><br>
+
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description"
+                  rows="4"></textarea>
+        <br><br>
+
+        <button type="submit">Add Transaction</button>
+
+    </form>
+
+    <%- include("partials/footer") %>
+
+</body>
+</html>
