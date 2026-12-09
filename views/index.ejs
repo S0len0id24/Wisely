@@ -7,16 +7,42 @@
 
     <%- include("partials/nav") %>
 
-    <!-- Welcome message -->
-    <h1>Welcome to SpendWise</h1>
-    <p>Manage your income, expenses and budgets.</p>
+    <h1>Financial Dashboard</h1>
+    <p>Welcome to Wisely. Manage your income and expenses.</p>
 
-    <!-- Financial summary -->
-    <h2>Financial Overview</h2>
+    <!-- Display the financial summary -->
+    <div class="dashboard">
 
-    <p>Total Income: €<%= income %></p>
-    <p>Total Expenses: €<%= expenses %></p>
-    <p>Current Balance: €<%= balance %></p>
+        <div class="summary-card">
+            <h3>Total Income</h3>
+            <p class="income">€<%= income.toFixed(2) %></p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Expenses</h3>
+            <p class="expense">€<%= expenses.toFixed(2) %></p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Current Balance</h3>
+            <p class="balance">€<%= balance.toFixed(2) %></p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Savings Rate</h3>
+            <p><%= savingsRate.toFixed(1) %>%</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Transactions</h3>
+            <p><%= totalTransactions %></p>
+        </div>
+
+    </div>
+
+    <a href="/transactions" class="add-btn">
+        Manage Transactions
+    </a>
 
     <%- include("partials/footer") %>
 

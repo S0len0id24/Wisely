@@ -1,7 +1,7 @@
 // Load environment variables
 require("dotenv").config();
 
-// Import Express , transaction model andMongoose
+// Import Express , transaction model and Mongoose
 const express = require("express");
 const mongoose = require("mongoose");
 const Transaction = require("./models/transactions");
@@ -19,24 +19,75 @@ app.set('view engine', 'ejs');
 //Allow access to CSS and other static files in the public folder
 app.use(express.static('public'));
 
+// Allow the browser to access Chart.js
+app.use("/vendor/chart.js",
+    express.static("node_modules/chart.js/dist"));
+
 // Read data submitted from HTML forms
 app.use(express.urlencoded({ extended: true }));
 
-// Display the home page with data from the server
+// Validate transaction data (check for valid type and positive amount for server side validation cuz html form validation can pass)
+function validateTransaction(data) {
+
+    if (data.type !== "Income" && data.type !== "Expense") {
+        return false;
+    }
+
+    if (!Number.isFinite(Number(data.amount)) ||
+        Number(data.amount) <= 0) {
+        return false;
+    }
+
+    return true;
+}
+
 // EJS generates the HTML and sends it to the browser
+// Display the financial dashboard
 app.get("/", (request, response) => {
 
-    const income = 2000;
-    const expenses = 1500;
-    const balance = income - expenses;
+    // Get all transactions from MongoDB
+    Transaction.find()
+        .then((result) => {
 
-    //Pass data to the EJS page
-    response.render("index", { 
-        title: "Home",
-        income : income,
-        expenses : expenses,
-        balance : balance
-    });
+            let income = 0;
+            let expenses = 0;
+
+            // Calculate total income and expenses
+            result.forEach((transaction) => {
+
+                if (transaction.type === "Income") {
+                    income += transaction.amount;
+                } else if (transaction.type === "Expense") {
+                    expenses += transaction.amount;
+                }
+
+            });
+
+            // Calculate the current balance
+            const balance = income - expenses;
+
+            // Calculate the savings rate
+            let savingsRate = 0;
+
+            if (income > 0) {
+                savingsRate = (balance / income) * 100;
+            }
+
+            // Pass the financial data to the homepage
+            response.render("index", {
+                title: "Home",
+                income: income,
+                expenses: expenses,
+                balance: balance,
+                savingsRate: savingsRate,
+                totalTransactions: result.length
+            });
+
+        })
+        .catch((error) => {
+            console.log(error);
+            response.status(500).send("Could not load dashboard");
+        });
 });
 
 // Display transactions from the database
@@ -94,6 +145,10 @@ app.get("/transactions/:id", (request, response) => {
 
 // Save a new transaction from the form
 app.post("/transactions", (request, response) => {
+    // Check the transaction data and stop invalid data is submitted in database
+    if (!validateTransaction(request.body)) {
+        return response.status(400).send("Invalid transaction data");
+    }
 
     const transaction = new Transaction(request.body);
 
@@ -110,6 +165,10 @@ app.post("/transactions", (request, response) => {
 
 // Update an existing transaction
 app.post("/transactions/:id", (request, response) => {
+    // Check the transaction data
+    if (!validateTransaction(request.body)) {
+        return response.status(400).send("Invalid transaction data");
+    }
 
     const id = request.params.id;
 
@@ -173,6 +232,65 @@ app.delete("/transactions/:id", (request, response) => {
                 error: "Could not delete transaction"
             });
         });
+});
+
+// Display the financial statistics page
+app.get("/stats", (request, response) => {
+    response.render("stats", {
+        title: "Financial Statistics"
+    });
+});
+
+// Get monthly income and expenses from MongoDB
+app.get("/api/transactions/stats", async (req, res) => {
+
+    const totals = await Transaction.aggregate([
+
+        // Select transactions with valid dates
+        {
+            $match: {
+                date: { $type: "date" }
+            }
+        },
+
+        // Calculate monthly totals by transaction type
+        {
+            $group: {
+                _id: {
+                    month: {
+                        $dateTrunc: {
+                            date: "$date",
+                            unit: "month"
+                        }
+                    },
+                    type: "$type"
+                },
+                total: { $sum: "$amount" }
+            }
+        },
+
+        // Sort by month
+        {
+            $sort: { "_id.month": 1 }
+        },
+
+        // Format the data for the chart
+        {
+            $project: {
+                _id: 0,
+                total: 1,
+                type: "$_id.type",
+                start: {
+                    $dateToString: {
+                        date: "$_id.month",
+                        format: "%Y-%m-%d"
+                    }
+                }
+            }
+        }
+    ]);
+
+    res.json({ totals });
 });
 
 // Connect to MongoDB
