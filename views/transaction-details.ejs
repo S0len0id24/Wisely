@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("partials/head") %>
+
+<body>
+
+    <%- include("partials/nav") %>
+
+    <h1>Transaction Details</h1>
+
+    <!-- Display the selected transaction -->
+    <h2><%= transaction.title %></h2>
+
+    <p>Type: <%= transaction.type %></p>
+    <p>Category: <%= transaction.category %></p>
+    <p>Amount: €<%= transaction.amount %></p>
+    <p>Date: <%= transaction.date.toISOString().slice(0, 10) %></p>
+    <p>Payment Method: <%= transaction.paymentMethod %></p>
+    <p>Description: <%= transaction.description %></p>
+
+    <hr>
+
+    <h2>Edit Transaction</h2>
+
+    <!-- Form with existing transaction data -->
+    <form action="/transactions/<%= transaction._id %>" method="POST">
+
+        <label for="title">Transaction Title:</label><br>
+        <input type="text" id="title" name="title"
+               value="<%= transaction.title %>" required>
+        <br><br>
+
+        <label for="type">Transaction Type:</label><br>
+        <select id="type" name="type" required>
+
+            <option value="Income"
+                <%= transaction.type === "Income" ? "selected" : "" %>>
+                Income
+            </option>
+
+            <option value="Expense"
+                <%= transaction.type === "Expense" ? "selected" : "" %>>
+                Expense
+            </option>
+
+        </select>
+        <br><br>
+
+        <label for="category">Category:</label><br>
+        <input type="text" id="category" name="category"
+               value="<%= transaction.category %>" required>
+        <br><br>
+
+        <label for="amount">Amount (€):</label><br>
+        <input type="number" id="amount" name="amount"
+               value="<%= transaction.amount %>"
+               min="0.01" step="0.01" required>
+        <br><br>
+
+        <label for="date">Date:</label><br>
+        <input type="date" id="date" name="date"
+               value="<%= transaction.date.toISOString().slice(0, 10) %>"
+               required>
+        <br><br>
+
+        <label for="paymentMethod">Payment Method:</label><br>
+        <input type="text" id="paymentMethod" name="paymentMethod"
+               value="<%= transaction.paymentMethod %>" required>
+        <br><br>
+
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description"
+                  rows="4"><%= transaction.description %></textarea>
+        <br><br>
+
+        <button type="submit">Update Transaction</button>
+
+    </form>
+
+    <!-- Delete the selected transaction and data-id saved mongodb document id -->
+    <button type="button" id="deleteBtn"
+            data-id="<%= transaction._id %>">
+        Delete Transaction
+    </button>
+
+    <br>
+    <a href="/transactions" class="back-btn">Back to Transactions</a>
+
+    <%- include("partials/footer") %>
+
+    
+    <script>
+        // Get the delete button
+        const deleteBtnElement = document.getElementById("deleteBtn");
+
+        // Delete the transaction when the button is clicked
+        deleteBtnElement.addEventListener("click", (e) => {
+
+            const backEndPoint = `/transactions/${deleteBtnElement.dataset.id}`;
+
+            // Send a DELETE request to the server
+            fetch(backEndPoint, { method: "DELETE" })
+                .then((response) => response.json())
+                .then((responseJson) => {
+
+                    if (responseJson.redirect) {
+                        window.location.href = responseJson.redirect;
+                    } else {
+                        alert(responseJson.error);
+                    }
+
+                })
+                .catch((error) => console.log(error));
+        });
+
+    </script>
+
+</body>
+</html>
