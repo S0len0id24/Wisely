@@ -1,0 +1,87 @@
+<!--
+     @Author: x24254215
+     Reference: Week 9 - NPM, Express and EJS, Slides 35-42.
+     Adapted the lecturer's EJS rendering and partials structure. 
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("partials/head") %>
+
+<body>
+
+    <%- include("partials/nav") %>
+
+    <h1>Edit Category</h1>
+
+    <form class="management-form" action="/categories/<%= category._id %>" method="POST">
+        <%- include("partials/category-fields") %>
+
+        <button type="submit">Save Changes</button>
+
+        <a href="/categories" class="back-btn">Back to Categories</a>
+
+        <button type="button" id="deleteBtn" data-id="<%= category._id %>">Delete Category</button>
+    
+    
+    </form>
+    
+
+    <%- include("partials/footer") %>
+
+        <script>
+
+            //@AUTHOR: x24254215
+             // Reference: Week 12 - CRUD, Slides 22-27.
+            // Adapted the lecturer's fetch DELETE request and JSON redirect.
+            // Confirmation and error handling extended with AI assistance.
+
+            // Existing JavaScript code continues here
+
+    function showDeleteError(message) {
+        const box = document.getElementById("form-errors");
+        box.textContent = message || "Could not delete this record.";
+        box.hidden = false;
+        box.focus();
+    }
+
+            // Delete category functionality- Ash
+        const deleteBtn = document.querySelector("#deleteBtn");
+
+        deleteBtn.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Are you sure you want to delete this category?"
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            const id = deleteBtn.dataset.id;
+
+            const backEndPoint = `/categories/${id}`;
+
+            fetch(backEndPoint, { method: "DELETE" })
+                .then((response) => response.json())
+                .then((responseJson) => {
+
+                    if (responseJson.redirect) {
+                        window.location.href = responseJson.redirect;
+                    } else {
+                        showDeleteError(responseJson.error);
+                    }
+
+                })
+                .catch((error) => {
+                    console.log(error);
+                    showDeleteError("Could not delete category");
+                });
+
+        });
+
+    </script>
+</body>
+
+</html>

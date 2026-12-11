@@ -1,0 +1,66 @@
+<!--
+     @Author: x24254215
+     Reference: Week 9 - NPM, Express and EJS, Slides 35-42.
+     Adapted the lecturer's EJS rendering and partials structure. 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("partials/head") %>
+
+<body>
+
+    <%- include("partials/nav") %>
+
+    <h1>Category Management</h1>
+
+    <a href="/categories/create" class="add-btn">Add Category</a>
+
+    <p>Manage your income and expense categories.</p>
+
+    <p>Total Categories: <%= categories.length %></p>
+
+    <% if (categories.length > 0) { %>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Category Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <% categories.forEach(category => { %>
+
+                    <tr>
+                        <td><%= category.name %></td>
+                        <td><%= category.type %></td>
+                        <td><%= category.description %></td>
+
+                        <td>
+                            <a href="/categories/<%= category._id %>"
+                               class="edit-btn">Edit</a>
+                        </td>
+                    </tr>
+
+                <% }); %>
+
+            </tbody>
+
+        </table>
+
+    <% } else { %>
+
+        <p>No categories found.</p>
+
+    <% } %>
+
+    <%- include("partials/footer") %>
+
+</body>
+</html>

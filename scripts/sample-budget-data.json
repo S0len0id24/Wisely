@@ -1,0 +1,57 @@
+{
+  "instructions": "Optional manual sample data. Use a fresh demo database or distinct category names. Do not import duplicate budgets. Dates must be MongoDB Date values (or enter through the transaction form).",
+  "categories": [
+    {
+      "name": "Demo Food",
+      "type": "Expense"
+    },
+    {
+      "name": "Demo Salary",
+      "type": "Income"
+    }
+  ],
+  "budgets": [
+    {
+      "category": "Demo Food",
+      "amount": 300,
+      "month": 12,
+      "year": 2026,
+      "description": "Optional demonstration budget"
+    }
+  ],
+  "transactions": [
+    {
+      "title": "Demo expense 1",
+      "type": "Expense",
+      "category": "Demo Food",
+      "amount": 80,
+      "date": "2026-12-01",
+      "paymentMethod": "Cash",
+      "description": "Optional demonstration data"
+    },
+    {
+      "title": "Demo expense 2",
+      "type": "Expense",
+      "category": "Demo Food",
+      "amount": 50,
+      "date": "2026-12-02",
+      "paymentMethod": "Cash",
+      "description": "Optional demonstration data"
+    },
+    {
+      "title": "Demo expense 3",
+      "type": "Expense",
+      "category": "Demo Food",
+      "amount": 20,
+      "date": "2026-12-03",
+      "paymentMethod": "Cash",
+      "description": "Optional demonstration data"
+    }
+  ],
+  "expected": {
+    "actualExpenses": 150,
+    "remainingBudget": 150,
+    "usagePercentage": 50,
+    "status": "Within Budget"
+  }
+}

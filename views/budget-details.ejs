@@ -1,0 +1,91 @@
+
+<!--
+     @Author: x24254215
+     Reference: Week 9 - NPM, Express and EJS, Slides 35-42.
+     Adapted the lecturer's EJS rendering and partials structure. 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("partials/head") %>
+
+<body>
+
+    <%- include("partials/nav") %>
+
+    <h1>Edit Budget</h1>
+
+    <form class="management-form" action="/budgets/<%= budget._id %>" method="POST">
+        <%- include("partials/budget-fields") %>
+
+        <button type="submit">Save Changes</button>
+
+        <a href="/budgets" class="back-btn">Back</a>
+
+    </form>
+
+    <button type="button" id="deleteBtn" data-id="<%= budget._id %>"> Delete Budget </button>
+
+    <%- include("partials/footer") %>
+
+
+    <script>
+
+         // Reference: Week 12 - CRUD, Slides 22-27.
+        // Adapted the lecturer's fetch DELETE request and JSON redirect.
+        // Confirmation and error handling extended with AI assistance.
+
+        // Existing JavaScript code continues here
+
+    function showDeleteError(message) {
+        const box = document.getElementById("form-errors");
+        box.textContent = message || "Could not delete this record.";
+        box.hidden = false;
+        box.focus();
+    }
+
+
+    const deleteBtn = document.querySelector("#deleteBtn");
+
+     
+    deleteBtn.addEventListener("click", () => {
+
+        
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this budget?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        const id = deleteBtn.dataset.id;
+
+        fetch(`/budgets/${id}`, {
+            method: "DELETE"
+        })
+            .then(async response => {
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || "Could not delete budget");
+                return data;
+            })
+            .then(data => {
+
+                if (data.redirect) {
+                    window.location.href = data.redirect;
+                } else {
+                    showDeleteError(data.error);
+                }
+
+            })
+            .catch(error => {
+                console.log(error);
+                showDeleteError(error.message || "Could not delete budget");
+            });
+    });
+
+</script>
+
+</body>
+</html>

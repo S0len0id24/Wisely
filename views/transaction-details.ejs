@@ -48,8 +48,16 @@
         <br><br>
 
         <label for="category">Category:</label><br>
-        <input type="text" id="category" name="category"
-               value="<%= transaction.category %>" required>
+        <select id="category" name="category" required>
+            <option value="">Select category</option>
+            <% categories.forEach(category => { %>
+                <option value="<%= category.name %>" data-type="<%= category.type %>"
+                    <%= transaction.category === category.name && transaction.type === category.type ? "selected" : "" %>>
+                    <%= category.name %>
+                </option>
+            <% }); %>
+        </select>
+        <p>Create missing categories on the <a href="/categories">Categories page</a>.</p>
         <br><br>
 
         <label for="amount">Amount (€):</label><br>
@@ -116,5 +124,6 @@
 
     </script>
 
+    <script src="/js/transaction-categories.js"></script>
 </body>
 </html>
