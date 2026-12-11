@@ -1,0 +1,16 @@
+<!-- @AUTHOR : x24254215
+    Reference: Week 9 - NPM, Express and EJS, Slides 39-42.
+     Extended the lecturer's reusable partials concept to form
+     fields and validation messages with AI assistance. -->
+
+<%- include("form-errors") %>
+<label for="name">Category Name:</label>
+<input type="text" id="name" name="name" value="<%= category.name || '' %>" required>
+<label for="type">Category Type:</label>
+<select id="type" name="type" required>
+    <option value="" <%= !['Income', 'Expense'].includes(category.type) ? 'selected' : '' %>>Select type</option>
+    <option value="Income" <%= category.type === 'Income' ? 'selected' : '' %>>Income</option>
+    <option value="Expense" <%= category.type === 'Expense' ? 'selected' : '' %>>Expense</option>
+</select>
+<label for="description">Category Description:</label>
+<textarea id="description" name="description"><%= category.description || '' %></textarea>

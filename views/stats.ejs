@@ -19,12 +19,31 @@
                     aria-label="Monthly income and expenses comparison chart">
             </canvas>
         </div>
+        <section aria-labelledby="budget-heading">
+            <h2 id="budget-heading">Planned Budget vs Actual Expenses</h2>
+            <form id="budget-filters">
+                <label for="budget-month">Month</label>
+                <select id="budget-month" required>
+                    <% for (let month = 1; month <= 12; month++) { %>
+                        <option value="<%= month %>" <%= month === new Date().getUTCMonth() + 1 ? 'selected' : '' %>><%= new Date(Date.UTC(2026, month - 1, 1)).toLocaleDateString('en-IE', { month: 'long', timeZone: 'UTC' }) %></option>
+                    <% } %>
+                </select>
+                <label for="budget-year">Year</label>
+                <input id="budget-year" type="number" min="2000" max="2100" step="1" value="<%= new Date().getUTCFullYear() %>" required>
+                <button type="submit">Show budgets</button>
+            </form>
+            <p id="budget-chart-message" role="status" aria-live="polite"></p>
+            <div class="chart-box" id="budget-chart-box" hidden>
+                <canvas id="budgetChart" role="img" aria-label="Planned budget and actual expenses for the selected month"></canvas>
+            </div>
+        </section>
     </main>
 
     <%- include("partials/footer") %>
 
     <script src="/vendor/chart.js/chart.umd.min.js"></script>
     <script src="/js/stats.js"></script>
+    <script src="/js/budget-stats.js"></script>
 
 </body>
 </html>

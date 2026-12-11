@@ -1,0 +1,11 @@
+<!-- @AUTHOR : x24254215
+    Reference: Week 9 - NPM, Express and EJS, Slides 39-42.
+     Extended the lecturer's reusable partials concept to form
+     fields and validation messages with AI assistance. -->
+
+<div id="form-errors" class="form-errors" role="alert" tabindex="-1" <%= typeof errors === 'undefined' || !errors.length ? 'hidden' : '' %>>
+    <% if (typeof errors !== 'undefined' && errors.length) { %>
+        <p>Please check the following:</p>
+        <ul><% errors.forEach(error => { %><li><%= error %></li><% }); %></ul>
+    <% } %>
+</div>

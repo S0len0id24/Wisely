@@ -1,0 +1,19 @@
+<!--
+     @Author: x24254215
+     Reference: Week 9 - NPM, Express and EJS, Slides 35-42.
+     Adapted the lecturer's EJS rendering and partials structure. 
+-->
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+<body>
+    <%- include("partials/nav") %>
+    <h1>Add Budget</h1>
+    <form class="management-form" action="/budgets" method="POST">
+        <%- include("partials/budget-fields") %>
+        <button type="submit">Add Budget</button>
+        <a href="/budgets" class="back-btn">Back</a>
+    </form>
+    <%- include("partials/footer") %>
+</body>
+</html>

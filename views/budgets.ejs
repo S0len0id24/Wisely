@@ -1,0 +1,112 @@
+<!--
+     @Author: x24254215
+     Reference: Week 9 - NPM, Express and EJS, Slides 35-42.
+     Adapted the lecturer's EJS rendering and partials structure. 
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("partials/head") %>
+
+<body>
+
+    <%- include("partials/nav") %>
+
+    <h1>Budget Management</h1>
+
+    <a href="/budgets/create" class="add-btn">Add Budget</a>
+
+    <p>Manage your monthly spending budgets.</p>
+    <% if (typeof budgetIndexReady !== 'undefined' && !budgetIndexReady) { %>
+        <p role="alert" class="expense">Budget saving is unavailable while the unique index needs attention. Resolve the records listed in the server startup report and try saving again. Existing budgets are shown below.</p>
+    <% } %>
+
+    <form class="budget-period-form" action="/budgets" method="GET">
+        <%- include("partials/form-errors") %>
+        <label for="filter-month">Month</label>
+        <select id="filter-month" name="month" required>
+            <% const months = ['January','February','March','April','May','June','July','August','September','October','November','December']; %>
+            <% months.forEach((name, index) => { %>
+                <option value="<%= index + 1 %>" <%= month === index + 1 ? 'selected' : '' %>><%= name %></option>
+            <% }); %>
+        </select>
+        <label for="filter-year">Year</label>
+        <input id="filter-year" name="year" type="number" min="2000" max="2100" step="1" value="<%= Number.isFinite(year) ? year : '' %>" required>
+        <button type="submit">Show month</button>
+    </form>
+    <% if (!errors.length) { %>
+        <h2><%= months[month - 1] %> <%= year %></h2>
+        <div class="budget-summary">
+            <div class="summary-card"><h3>Total Budget</h3><p class="income">€<%= summary.totalBudget.toFixed(2) %></p></div>
+            <div class="summary-card"><h3>Actual Spending</h3><p>€<%= summary.actualSpending.toFixed(2) %></p></div>
+            <div class="summary-card"><h3>Remaining Budget</h3><p class="<%= summary.remainingBudget < 0 ? 'expense' : 'income' %>">€<%= summary.remainingBudget.toFixed(2) %></p></div>
+            <div class="summary-card"><h3>Over Budget Categories</h3><p class="<%= summary.overBudgetCategories ? 'expense' : 'income' %>"><%= summary.overBudgetCategories %></p></div>
+        </div>
+        <p>Spending and remaining totals cover budgeted categories in the selected month only.</p>
+    <% } %>
+
+    <p>Total Budgets: <%= budgets.length %></p>
+
+    <!-- Display budgets from the database -->
+    <% if (budgets.length > 0) { %>
+
+        <div class="budget-table" role="region" aria-label="Monthly budgets" tabindex="0">
+        <table>
+            <caption>Budgets for the selected month. Scroll horizontally on smaller screens.</caption>
+
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Budget Amount</th>
+                    <th>Month</th>
+                    <th>Year</th>
+                    <th>Actual Expenses</th><th>Remaining Budget</th><th>Usage</th><th>Status</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <% budgets.forEach(budget => { %>
+
+                    <tr>
+                        <td><%= budget.category %>
+                            <% if (budget.categoryIssue) { %><p class="reference-warning"><%= budget.categoryIssue %>. Edit to reassign.</p><% } %>
+                        </td>
+                        <td>€<%= budget.amount.toFixed(2) %></td>
+                        <td><%= new Date(Date.UTC(budget.year, budget.month - 1, 1)).toLocaleDateString("en-IE", { month: "long", timeZone: "UTC" }) %></td>
+                        <td><%= budget.year %></td>
+                        <td>€<%= budget.actualExpenses.toFixed(2) %></td>
+                        <td>€<%= budget.remainingBudget.toFixed(2) %></td>
+                        <td class="budget-usage <%= budget.status === 'Over Budget' ? 'over-budget' : '' %>">
+                            <span><%= budget.usagePercentage.toFixed(1) %>%</span>
+                            <progress max="100" value="<%= Math.min(100, Math.max(0, budget.usagePercentage)) %>"
+                                aria-label="<%= budget.category %> budget usage: <%= budget.usagePercentage.toFixed(1) %>%"></progress>
+                        </td>
+                        <td class="<%= budget.status === 'Over Budget' ? 'expense' : 'income' %>"><%= budget.status %></td>
+                        <td class="budget-description"><%= budget.description %></td>
+                        <td>
+                            <a href="/budgets/<%= budget._id %>"
+                               class="edit-btn">Edit</a>
+                        </td>
+                    </tr>
+
+                <% }); %>
+
+            </tbody>
+
+        </table>
+        </div>
+
+    <% } else { %>
+
+        <% if (!errors.length) { %><p>No budgets found for this month and year.</p><% } %>
+
+    <% } %>
+
+    <%- include("partials/footer") %>
+
+</body>
+</html>
