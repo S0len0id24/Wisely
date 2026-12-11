@@ -22,7 +22,8 @@ const transactionSchema = new Schema({
 
     amount: {
         type: Number,
-        required: true
+        required: true,
+        min: 0.01
     },
 
     date: {
@@ -46,3 +47,4 @@ const Transaction = mongoose.model("Transaction", transactionSchema);
 
 // Export the model to use in app.js
 module.exports = Transaction;
+
