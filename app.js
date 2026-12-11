@@ -678,7 +678,12 @@ async function start() {
     } catch (error) {
         console.error("Budget saving disabled until index issues are resolved. Other pages remain available.");
     }
-    return app.listen(3000, "localhost", () => console.log("Wisely server is running"));
+    // Server configuration for local and cloud deployment
+    const PORT = process.env.PORT || 3000;
+
+    return app.listen(PORT, "0.0.0.0", () => {
+        console.log(`Wisely server is running on port ${PORT}`);
+    });
 }
 
 if (require.main === module) {
