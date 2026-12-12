@@ -1,11 +1,7 @@
 
-//    @Author: x24254215
-//     Reference: Week 9 - NPM, Express and EJS, Slides 35-42.
-//     Adapted the lecturer's EJS rendering and partials structure. 
-
+//@Author: Ash x24254215
 // Reference: Week 11 - Static Files, MongoDB and Mongoose,
-// Slides 37-41, Schema and Model creation.
-// Adapted from the lecturer's Blog model for Budget Management.
+// Adapted from the lecturer's Blog schema and model for Budget Management.
 
 // Import Mongoose
 const mongoose = require("mongoose");

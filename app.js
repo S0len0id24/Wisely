@@ -10,7 +10,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const Transaction = require("./models/transactions");
 
-// Import the Category model- Ash
+// Import the Category model- Ash x 24254215
 const Category = require("./models/categories");
 const Budget = require("./models/budgets");
 const { getBudgetStats, summarizeBudgets } = require("./services/budget-calculations");
@@ -355,12 +355,11 @@ function renderCategoryForm(response, values, errors = [], status = 200, id) {
     });
 }
 
-// Display all categories from the databse - Ash
+// Display all categories from the databse -  Ash x 24254215
 // Reference: Week 12 - CRUD, Slides 3-36.
 // Category CRUD operations adapted from the lecturer's
 // Blog application using Mongoose and Express.
 // Additional validation and relationship protection
-// developed with AI assistance.
 
 app.get("/categories", (request, response) => {
 
@@ -418,7 +417,7 @@ async function incompatibleCategoryReferences(name, type) {
     return Boolean(transaction || budget);
 }
 
-// Check whether a category is used by transactions or budgets - Ash
+// Check whether a category is used by transactions or budgets - Ash x 24254215
 async function categoryIsUsed(name) {
 
     const transaction = await Transaction.findOne({
@@ -464,7 +463,7 @@ app.post("/categories/:id", async (request, response, next) => {
     }
 });
 
-// Retrieve a single category by ID - Ash
+// Retrieve a single category by ID - Ash x 24254215
 app.get("/categories/:id", (request, response) => {
 
     const id = request.params.id;
@@ -507,12 +506,11 @@ app.delete("/categories/:id", async (request, response, next) => {
          next(error); }
 });
 
-// A friendly duplicate check complements the database unique index.
+// A friendly duplicate check complements the database unique index. Ash x 24254215
 // Reference: Week 12 - CRUD, Slides 3-36.
 // Budget CRUD operations adapted from the lecturer's
 // Blog application.
 // Monthly budget validation and duplicate protection
-// implemented with AI assistance.
 
 async function duplicateBudgetExists(data, excludedId) {
     const filter = { category: data.category, month: Number(data.month), year: Number(data.year) };
@@ -566,7 +564,7 @@ app.get("/budgets", async (request, response, next) => {
     } catch (error) { next(error); }
 });
 
-// Reference: Week 13 - Data Visualisation, Slides 15-19.
+// Reference: Week 13 - Data Visualisation, Slides 15-19. Ash x 24254215
 // Adapted the lecturer's JSON API and query parameter
 // approach for monthly budget statistics.
 

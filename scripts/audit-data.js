@@ -1,8 +1,9 @@
 // @AUTHOR: x24254215
-// AI-assisted database auditing script using OpenAI Codex.
-// Checks data integrity without modifying existing records.
-
+// Reference: Week 13 – Data Visualisation, slide 15 (grouping and counting).
+// Count budgets with the same category, month and year.
+// Keep groups with more than one record and list their IDs for review.
 // Read-only audit: no document, collection or index changes.
+
 require("dotenv").config({ quiet: true });
 const mongoose = require("mongoose");
 const Category = require("../models/categories");

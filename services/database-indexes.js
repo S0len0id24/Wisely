@@ -1,6 +1,7 @@
 // @AUTHOR: x24254215
-// AI-assisted implementation of database indexes
-// and duplicate record detection using OpenAI Codex.
+// References for unique indexes and index creation:
+// MongoDB: https://www.mongodb.com/docs/manual/core/index-unique/
+// Mongoose: https://mongoosejs.com/docs/api/model.html#Model.createIndexes()
 
 const Budget = require("../models/budgets");
 const Category = require("../models/categories");

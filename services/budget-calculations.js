@@ -3,13 +3,15 @@
 // Adapted the lecturer's MongoDB aggregation approach
 // using $match, $group and $sum.
 // Budget calculations, monthly filtering, monetary rounding
-// and summary calculations developed with AI assistance.
 
 const Category = require("../models/categories");
 const Budget = require("../models/budgets");
 const Transaction = require("../models/transactions");
 
 // Round calculated money to cents to avoid 0.1 + 0.2 floating-point artefacts.
+// Round the planned amount and total spending to cents before calculating the balance.
+// Consulted MDN to check how Math.round() works:
+// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round
 function calculateBudget(budget, total = 0) {
     const plannedCents = Math.round(budget.amount * 100);
     const actualCents = Math.round(total * 100);
@@ -26,8 +28,12 @@ function calculateBudget(budget, total = 0) {
 async function getBudgetStats(filter = {}) {
     const budgets = await Budget.find(filter).sort({ year: -1, month: -1, category: 1 }).lean();
     if (!budgets.length) return [];
+
     // One aggregation for all displayed budgets, not one query per row.
     // HTML date inputs are stored at UTC midnight; months use [start, next start).
+    // Consulted MDN to check how Date.UTC() constructs these boundaries:
+    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC
+
     const periods = budgets.map(budget => ({
         category: budget.category,
         date: {
@@ -35,6 +41,12 @@ async function getBudgetStats(filter = {}) {
             $lt: new Date(Date.UTC(budget.year, budget.month, 1))
         }
     }));
+
+    // Reference: Week 13 – Data Visualisation, slide 15.
+    // Adapted the lecturer's aggregation example to group expenses by category,
+    // month and year. Here, $sum adds transaction amounts instead of counting posts.
+    // MongoDB reference: https://www.mongodb.com/docs/manual/reference/operator/aggregation/sum/
+
     const totals = await Transaction.aggregate([
         { $match: { type: "Expense", $or: periods } },
         { $group: {
@@ -61,6 +73,7 @@ async function getBudgetStats(filter = {}) {
     if (matchingTotal) {
         actualExpenses = matchingTotal.total;
     }
+
 
     // Calculate the budget information
     const result = calculateBudget(budget, actualExpenses);

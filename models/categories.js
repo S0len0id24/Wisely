@@ -1,6 +1,6 @@
-// Reference: Week 11 - Static Files, MongoDB and Mongoose,
-// Slides 37-41, Schema and Model creation.
-// Adapted from the lecturer's Blog model for Category Management.
+//AUTHOR: @x24254215 
+//Reference: Week 11 - Static Files, MongoDB and Mongoose, 
+// Adapted from the lecturer's Blog schema and model for Category Management.
 
 //Import Mongoose
 const mongoose = require("mongoose");
