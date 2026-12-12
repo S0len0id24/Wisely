@@ -1,10 +1,15 @@
 // Load environment variables
 require("dotenv").config();
 
-// Import Express , transaction model and Mongoose
+// Application Setup - Khant Si Thu Hein - 24323080
+// Reference: Week 9 - Node.js Servers and Routing, and Week 11 - MongoDB and Mongoose.
+// Express and database setup adapted from the lecturer's Blog application.
+
+// Import Express , transaction model and Mongoose - Khant Si Thu Hein - 24323080
 const express = require("express");
 const mongoose = require("mongoose");
 const Transaction = require("./models/transactions");
+
 // Import the Category model- Ash
 const Category = require("./models/categories");
 const Budget = require("./models/budgets");
@@ -23,14 +28,17 @@ app.set('view engine', 'ejs');
 //Allow access to CSS and other static files in the public folder
 app.use(express.static('public'));
 
-// Allow the browser to access Chart.js
-app.use("/vendor/chart.js",
-    express.static("node_modules/chart.js/dist"));
+// Allow the browser to access Chart.js - Khant Si Thu Hein
+// Reference: Week 13 - Data Visualisation, Slide 8.
+// Chart.js setup adapted from the lecturer's example.
+app.use("/vendor/chart.js", express.static("node_modules/chart.js/dist"));
 
 // Read data submitted from HTML forms
 app.use(express.urlencoded({ extended: true }));
 
-// Reject malformed IDs before any database query, including DELETE requests.
+// Record ID validation - Khant Si Thu Hein
+// Additional validation developed with AI assistance.
+// Rejects invalid MongoDB IDs before database operations.
 app.param("id", (request, response, next, id) => {
     if (!/^[a-fA-F0-9]{24}$/.test(id)) return response.status(400).json({ error: "Invalid record ID" });
     next();
@@ -47,6 +55,7 @@ app.use(["/transactions", "/transactions/:id"], async (request, response, next) 
     } catch (error) { next(error); }
 });
 
+// Transaction Validation - Khant Si Thu Hein - 24323080
 // Validate transaction data (check for valid type and positive amount for server side validation cuz html form validation can pass)
 function validateTransaction(data) {
 
@@ -69,7 +78,9 @@ function validateTransaction(data) {
 }
 
 // EJS generates the HTML and sends it to the browser
-// Display the financial dashboard
+// Display the financial dashboard - Khant Si Thu Hein (24323080)
+// Reference: Week 12 - CRUD, Slide 36.
+// Data retrieval adapted from the lecturer's Blog application.
 app.get("/", (request, response) => {
 
     // Get all transactions from MongoDB
@@ -117,7 +128,7 @@ app.get("/", (request, response) => {
         });
 });
 
-// Display transactions from the database
+// Display transactions from the database - Khant Si Thu Hein (24323080)
 app.get("/transactions", (request, response) => {
 
     // Get all transactions, newest first
@@ -137,7 +148,7 @@ app.get("/transactions", (request, response) => {
         });
 });
 
-// Display the add transaction form
+// Display the add transaction form - Khant Si Thu Hein (24323080)
 app.get("/transactions/create", async (request, response, next) => {
     try {
         const categories = await Category.find().sort({ name: 1 });
@@ -145,7 +156,7 @@ app.get("/transactions/create", async (request, response, next) => {
     } catch (error) { next(error); }
 });
 
-// Display a single transaction
+// Display a single transaction - Khant Si Thu Hein (24323080)
 app.get("/transactions/:id", (request, response) => {
 
     const id = request.params.id;
@@ -172,7 +183,7 @@ app.get("/transactions/:id", (request, response) => {
 });
 
 
-// Save a new transaction from the form
+// Save a new transaction from the form - Khant Si Thu Hein (24323080)
 app.post("/transactions", (request, response) => {
     // Check the transaction data and stop invalid data is submitted in database
     if (!validateTransaction(request.body)) {
@@ -192,7 +203,7 @@ app.post("/transactions", (request, response) => {
         });
 });
 
-// Update an existing transaction
+// Update an existing transaction - Khant Si Thu Hein (24323080)
 app.post("/transactions/:id", (request, response) => {
     // Check the transaction data
     if (!validateTransaction(request.body)) {
@@ -237,7 +248,7 @@ app.post("/transactions/:id", (request, response) => {
         });
 });
 
-// Delete a transaction from the database
+// Delete a transaction from the database (24323080)
 app.delete("/transactions/:id", (request, response) => {
 
     const id = request.params.id;
@@ -263,14 +274,16 @@ app.delete("/transactions/:id", (request, response) => {
         });
 });
 
-// Display the financial statistics page
+// Display the financial statistics page - Khant Si Thu Hein (24323080)
 app.get("/stats", (request, response) => {
     response.render("stats", {
         title: "Financial Statistics"
     });
 });
 
-// Get monthly income and expenses from MongoDB
+// Retrieve monthly income and expense statistics - Khant Si Thu Hein (24323080)
+// Reference: Week 13 - Data Visualisation, Slides 15-17.
+// From the lecturer's Blog statistics example.
 app.get("/api/transactions/stats", async (req, res) => {
 
     const totals = await Transaction.aggregate([
@@ -298,7 +311,7 @@ app.get("/api/transactions/stats", async (req, res) => {
             }
         },
 
-        // Sort by month
+        // Sort by monthly result in ascending order
         {
             $sort: { "_id.month": 1 }
         },

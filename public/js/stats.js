@@ -1,3 +1,4 @@
+// Khant Si Thu Hein (24323080) 
 // Get the chart canvas
 const canvas = document.getElementById("expensesChart");
 
@@ -80,6 +81,7 @@ async function loadStats() {
             t.start === month && t.type === "Expense"
         );
 
+        //using ternary operator
         income.push(incomeRecord ? incomeRecord.total : 0);
         expenses.push(expenseRecord ? expenseRecord.total : 0);
     });
