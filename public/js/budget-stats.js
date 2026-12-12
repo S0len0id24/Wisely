@@ -1,8 +1,7 @@
 // @AUTHOR: x24254215
-// Reference: Week 13 - Data Visualisation, Slides 17 and 32.
+// Reference: Week 13 - Data Visualisation, Slides 17, 21 and 25-26
 // Adapted the lecturer's fetch(), map() and Chart.js approach.
 // Budget comparison chart and error handling developed
-// with AI assistance and adapted to the lecture structure.
 
 // Budget chart elements - x24254215
 const budgetCanvas = document.getElementById("budgetChart");

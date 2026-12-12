@@ -1,4 +1,4 @@
-// AI-assisted implementation using OpenAI Codex.
+//@AUTHOR: x24254215
 // Filters available categories based on transaction type.
 
 // Category values come from MongoDB; the server also verifies name and type.

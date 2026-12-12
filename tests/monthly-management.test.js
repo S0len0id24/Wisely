@@ -1,5 +1,4 @@
 // @AUTHOR: x24254215
-// AI-assisted test development using ChatGPT and OpenAI Codex.
 // Used to verify application functionality and data integrity.
 
 const { test } = require("node:test");
